@@ -1,4 +1,5 @@
 import type { RoomState } from "../api/rooms";
+import CharacterImage from "./CharacterImage";
 
 interface RoomResultProps {
   ranking: NonNullable<RoomState["ranking"]>;
@@ -24,6 +25,7 @@ export default function RoomResult({ ranking, myId, onExit }: RoomResultProps) {
               className={p.user_id === myId ? "room-result__me" : undefined}
             >
               <span>{p.rank}위</span>
+              <CharacterImage className="room-result__face" look={p.look} />
               <span>{p.name}</span>
               <span>{p.score}점</span>
             </li>

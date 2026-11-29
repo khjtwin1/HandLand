@@ -1,5 +1,6 @@
 import type { RoomState } from "../api/rooms";
 import { CARD_KIND_LABEL } from "../constants/rules";
+import CharacterImage from "./CharacterImage";
 
 interface RoomWaitingProps {
   room: RoomState;
@@ -61,8 +62,7 @@ export default function RoomWaiting({
         <ul>
           {room.players.map((p) => (
             <li key={p.user_id}>
-              {/* TODO: 참여자가 꾸민 캐릭터 이미지 */}
-              <div className="room-waiting__avatar" aria-hidden="true" />
+              <CharacterImage className="room-waiting__avatar" look={p.look} />
               <span>{p.name}</span>
               {p.is_host && <small>방장</small>}
             </li>

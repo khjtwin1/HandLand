@@ -19,6 +19,22 @@ def item_dict(item: Item) -> dict:
             "required_tier": item.required_tier}
 
 
+def equipped_looks(db: Session, user_ids: list[int]) -> dict[int, dict]:
+    """사용자별로 장착 중인 아이템 이름 {hair, face, outfit}. 장착한 게 없으면 None (화면에서 기본 모습으로 보여줌)"""
+    looks = {uid: {c: None for c in CATEGORIES} for uid in user_ids}
+    if not user_ids:
+        return looks
+    rows = (
+        db.query(UserItem.user_id, Item.category, Item.name)
+        .join(Item, Item.id == UserItem.item_id)
+        .filter(UserItem.user_id.in_(user_ids), UserItem.equipped.is_(True))
+        .all()
+    )
+    for uid, category, name in rows:
+        looks[uid][category] = name
+    return looks
+
+
 def ensure_default_items(db: Session, user: User) -> None:
     """가격 0인 기본 아이템을 처음 한 번 지급하고, 카테고리에 장착한 게 없으면 입혀 줌"""
     owned = {ui.item_id: ui for ui in db.query(UserItem).filter_by(user_id=user.id).all()}

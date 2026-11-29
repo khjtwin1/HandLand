@@ -14,6 +14,7 @@ from server.room_rules import (
     WIN_PAUSE_SECONDS,
 )
 from server.models import Card, GameRoom, RoomPlayer, RoomQuestion, RoomTheme, Theme, User
+from server.routers.shop import equipped_looks
 from server.security import get_current_user
 
 router = APIRouter(prefix="/rooms", tags=["rooms"])
@@ -83,9 +84,11 @@ def room_state(db: Session, room: GameRoom, user: User) -> dict:
         .order_by(RoomPlayer.id)
         .all()
     )
+    looks = equipped_looks(db, [u.id for _, u in rows])   # 참여자가 꾸민 캐릭터
     players = [{
         "user_id": u.id, "name": u.name, "level": u.level,
         "is_host": u.id == room.host_id, "score": p.score,
+        "look": looks[u.id],
     } for p, u in rows]
 
     theme_names = [n for (n,) in (

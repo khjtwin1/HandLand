@@ -1,4 +1,5 @@
 import { request } from "./client";
+import type { Look } from "../constants/character";
 
 // 서버 /rooms 응답과 같은 모양
 export type CardKind = "letter" | "word" | "sentence";
@@ -15,6 +16,7 @@ export interface RoomPlayerInfo {
   level: number;
   is_host: boolean;
   score: number;
+  look: Look; // 참여자가 꾸민 캐릭터
 }
 
 export interface RoomQuestion {

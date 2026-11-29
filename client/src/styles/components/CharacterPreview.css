@@ -44,10 +44,13 @@
   justify-content: center;
   width: 296px;
   height: 380px;
-  border: 1.2px dashed var(--color-border);
-  border-radius: var(--radius-card);
-  color: var(--color-text-muted);
   transform: translateX(-50%);
+}
+
+.character-preview__figure img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
 }
 
 .character-preview__slots {
