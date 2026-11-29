@@ -1,4 +1,5 @@
 import { request } from "./client";
+import type { Look } from "../constants/character";
 
 export interface User {
   id: number;
@@ -6,6 +7,7 @@ export interface User {
   name: string;
   level: number;
   coins: number;
+  look: Look; // 꾸민 캐릭터 모습
 }
 
 interface LoginResponse {
@@ -53,4 +55,23 @@ export async function login(loginId: string, password: string): Promise<User> {
 // 저장된 토큰으로 내 정보 조회(새로고침해도 로그인 유지)
 export function fetchMe(token: string): Promise<User> {
   return request<User>("/auth/me", { token });
+}
+
+// 회원가입: 기관에서 등록한 아이디만 가입할 수 있고, 성공하면 바로 로그인까지 이어서 한다
+export async function signup(
+  loginId: string,
+  password: string,
+  passwordConfirm: string,
+  name: string,
+): Promise<User> {
+  await request<{ message: string }>("/auth/signup", {
+    method: "POST",
+    body: {
+      login_id: loginId,
+      password,
+      password_confirm: passwordConfirm,
+      name,
+    },
+  });
+  return login(loginId, password);
 }
