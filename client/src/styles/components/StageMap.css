@@ -1,32 +1,25 @@
-/* 스테이지 지도*/
+/* 스테이지 지도: 3D 섬 그림 위에 버튼을 올림 (그림 비율 1025 : 868) */
 .stage-map {
   position: relative;
-  min-height: 692px;
+  aspect-ratio: 1025 / 868;
+  overflow: hidden;
   border-radius: 40px;
-  background: var(--color-panel);
+  background: #54c8f6;
 }
 
-.stage-map__path {
+.stage-map__island {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-}
-
-.stage-map__line {
-  stroke: var(--color-node-gray);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-dasharray: 3 6;
-  vector-effect: non-scaling-stroke;
-}
-
-.stage-map__line--done {
-  stroke: var(--color-map);
-  stroke-dasharray: none;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
 }
 
 .stage-map__nodes {
+  position: absolute;
+  inset: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -37,62 +30,62 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
   transform: translate(-50%, -50%);
 }
 
-/* 대기 */
+/* 버튼: 발판 가운데에 올라가요 */
 .stage-node {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 45px;
-  height: 45px;
+  width: 40px;
+  height: 40px;
   padding: 0;
   overflow: hidden;
-  border: 3px dashed var(--color-node-gray);
+  border: 3px solid var(--color-map);
   border-radius: 50%;
   background: var(--color-bg);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
   font-family: var(--font-body);
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--color-node-gray);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-map);
   cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.stage-node:hover {
+  transform: scale(1.1);
 }
 
 /* 완료 */
 .stage-node--cleared {
-  width: 55px;
-  height: 55px;
-  border: 3.4px solid var(--color-bg);
   background: var(--color-map);
 }
 
 .stage-node--cleared img {
-  width: 49px;
-  height: 55px;
-  flex: none;
+  width: 24px;
+  height: 24px;
 }
 
-/* 진행중 */
+/* 진행중: 노란 테두리와 번짐 */
 .stage-node--current {
-  width: 66px;
-  height: 66px;
-  border: none;
-  background: var(--color-map);
-  box-shadow: 0 0 0 11px rgba(29, 78, 216, 0.18);
-  font-size: 20px;
-  color: var(--color-on-primary);
+  width: 48px;
+  height: 48px;
+  border-color: #ffc933;
+  box-shadow: 0 0 0 8px rgba(255, 201, 51, 0.4);
 }
 
-/* 대륙 클리어 깃발 */
+/* 대륙 클리어(목표) */
 .stage-node--last {
   border-color: var(--color-flag);
+  color: var(--color-flag);
 }
 
+/* 잠김 */
 .stage-node--locked {
-  border-color: var(--color-border);
-  background: var(--color-chip);
+  border-color: #9aa3ad;
+  background: #e8ebef;
   cursor: not-allowed;
 }
 
@@ -102,61 +95,53 @@
 }
 
 .stage-node--selected:not(.stage-node--current) {
-  outline: 3px solid var(--color-map);
-  outline-offset: 4px;
+  outline: 3px solid var(--color-text);
+  outline-offset: 3px;
 }
 
 /* 이름표 */
 .stage-map__label {
+  margin-top: 8px;
   display: flex;
   align-items: center;
   height: 28px;
-  padding: 0 10px;
-  border-radius: 7px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
   background: var(--color-bg);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
   color: var(--color-text);
+}
+
+.stage-map__label--current {
+  background: var(--color-map);
+  color: var(--color-on-primary);
 }
 
 .stage-map__label--last {
   color: var(--color-flag);
 }
 
-/* 진행중 안내 */
-.stage-map__tooltip {
-  position: absolute;
-  bottom: calc(100% - 6px);
-  display: flex;
-  align-items: center;
-  height: 28px;
-  padding: 0 10px;
-  border-radius: 7px;
-  background: var(--color-map);
-  font-size: 14px;
-  font-weight: 500;
-  white-space: nowrap;
-  color: var(--color-on-primary);
-}
-
 .stage-map__legend {
   position: absolute;
-  bottom: 30px;
-  left: 25px;
+  bottom: 20px;
+  left: 20px;
   display: flex;
-  gap: 5px;
+  gap: 6px;
   align-items: center;
   margin: 0;
-  padding: 6px 15px;
-  border-radius: 4px;
+  padding: 8px 16px;
+  border-radius: 16px;
   background: var(--color-bg);
   font-size: 14px;
+  font-weight: 600;
 }
 
 .stage-map__dot {
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   margin-left: 12px;
   border-radius: 50%;
   background: var(--color-map);
@@ -167,6 +152,20 @@
 }
 
 .stage-map__dot--current {
-  border: 2px solid var(--color-map);
+  border: 3px solid #ffc933;
   background: var(--color-bg);
+}
+
+.stage-map__dot--locked {
+  background: #9aa3ad;
+}
+
+.stage-map__dot--goal {
+  background: var(--color-flag);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-node {
+    transition: none;
+  }
 }

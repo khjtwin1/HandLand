@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import type { FormEvent } from 'react'
 import { login } from '../api/auth'
 import type { User } from '../api/auth'
@@ -42,7 +43,7 @@ export default function LoginForm({ onSuccess }: LoginFormProps) {
   return (
     <form className="login-form" onSubmit={handleSubmit} noValidate>
       <h1 className="login-form__title">로그인</h1>
-      <p className="login-form__desc">기관에서 발급받은 계정으로 로그인해 주세요</p>
+      <p className="login-form__desc">아이디와 비밀번호를 입력해 주세요</p>
 
       <TextField
         id="login-id"
@@ -74,10 +75,9 @@ export default function LoginForm({ onSuccess }: LoginFormProps) {
 
       <p className="login-form__footer">
         아직 계정이 없나요?
-        {/* TODO: 회원가입 화면이 만들어지면 연결 */}
-        <a className="login-form__link" href="#signup">
+        <Link className="login-form__link" to="/signup">
           회원가입
-        </a>
+        </Link>
       </p>
     </form>
   )

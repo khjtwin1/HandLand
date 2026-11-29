@@ -8,6 +8,7 @@ import { ROOM_WIN_AT } from "../constants/rules";
 import { useCamera } from "../hooks/useCamera";
 import { useFingerspelling } from "../hooks/useFingerspelling";
 import type { FingerspellingResult } from "../api/inference";
+import CharacterImage from "./CharacterImage";
 
 interface RoomPlayProps {
   room: RoomState;
@@ -161,6 +162,7 @@ export default function RoomPlay({ room, myId }: RoomPlayProps) {
               key={p.user_id}
               className={p.user_id === myId ? "room-play__me" : undefined}
             >
+              <CharacterImage className="room-play__face" look={p.look} />
               <span>{p.name}</span>
               <span>{p.score}점</span>
             </li>

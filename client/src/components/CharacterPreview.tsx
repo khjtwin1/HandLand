@@ -1,4 +1,6 @@
 import type { ItemCategory, ClosetData, ShopItem } from "../api/shop";
+import type { Look } from "../constants/character";
+import CharacterImage from "./CharacterImage";
 import "../styles/components/CharacterPreview.css";
 
 const LABEL: Record<ItemCategory, string> = {
@@ -20,6 +22,12 @@ export default function CharacterPreview({
   onReset,
 }: CharacterPreviewProps) {
   const trying = Object.keys(tryOn).length > 0;
+  // 입어보는 아이템이 있으면 그걸 우선해서 보여줘요
+  const look: Look = {
+    hair: tryOn.hair?.name ?? equipped.hair?.name ?? null,
+    face: tryOn.face?.name ?? equipped.face?.name ?? null,
+    outfit: tryOn.outfit?.name ?? equipped.outfit?.name ?? null,
+  };
   return (
     <section className="character-preview" aria-label="캐릭터 미리보기">
       {trying && <span className="character-preview__chip">입어보는 중</span>}
@@ -32,8 +40,9 @@ export default function CharacterPreview({
         처음 모습으로
       </button>
 
-      {/* TODO: 캐릭터 기본 이미지 위에 아이템 이미지를 겹쳐서 보여주기 */}
-      <div className="character-preview__figure">캐릭터 이미지 준비 중</div>
+      <div className="character-preview__figure">
+        <CharacterImage look={look} alt="내 캐릭터" />
+      </div>
 
       <ul className="character-preview__slots">
         {(Object.keys(LABEL) as ItemCategory[]).map((c) => (

@@ -13,6 +13,7 @@ import PracticePage from "./pages/PracticePage";
 import QuizPage from "./pages/QuizPage";
 import ReportPage from "./pages/ReportPage";
 import RoomPage from "./pages/RoomPage";
+import SignupPage from "./pages/SignupPage";
 import "./styles/app.css";
 
 // 이미 로그인했으면 홈으로
@@ -28,12 +29,26 @@ function LoginRoute() {
   return <LoginPage onLogin={setUser} />;
 }
 
+// 회원가입도 로그인과 같은 규칙: 이미 로그인했으면 홈으로
+function SignupRoute() {
+  const { user, loading, setUser } = useAuth();
+
+  if (loading) {
+    return <div className="app-loading">불러오는 중...</div>;
+  }
+  if (user) {
+    return <Navigate to="/" replace />;
+  }
+  return <SignupPage onSignup={setUser} />;
+}
+
 function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
         <Routes>
           <Route path="/login" element={<LoginRoute />} />
+          <Route path="/signup" element={<SignupRoute />} />
           <Route element={<RequireAuth />}>
             {/* 문제 풀이는 상단 메뉴 없이 전체 화면으로 */}
             <Route path="/stages/:stageId/quiz" element={<QuizPage />} />

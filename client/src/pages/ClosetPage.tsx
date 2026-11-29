@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { getToken } from "../api/auth";
+import { fetchMe, getToken } from "../api/auth";
 import { ApiError } from "../api/client";
 import { buyItem, fetchCloset, fetchShop, toggleItem } from "../api/shop";
 import type { ClosetData, ItemCategory, ShopData, ShopItem } from "../api/shop";
 import CharacterPreview from "../components/CharacterPreview";
 import ItemCard from "../components/ItemCard";
+import { useAuth } from "../hooks/useAuth";
 import QuestCards from "../components/QuestCards";
 import TryOnSummary from "../components/TryOnSummary";
 import "../styles/closet.css";
@@ -18,6 +19,7 @@ const CATEGORIES = Object.keys(CATEGORY_LABEL) as ItemCategory[];
 
 // 캐릭터 꾸미기
 export default function ClosetPage() {
+  const { setUser } = useAuth();
   const [shop, setShop] = useState<ShopData | null>(null);
   const [closet, setCloset] = useState<ClosetData | null>(null);
   const [error, setError] = useState("");
@@ -28,7 +30,12 @@ export default function ClosetPage() {
   const [busy, setBusy] = useState(false);
 
   const [version, setVersion] = useState(0);
-  const reload = () => setVersion((v) => v + 1);
+  // 아이템을 사거나 바꿔 입으면 목록과 내 정보(코인, 꾸민 모습)를 다시 불러옴
+  const reload = () => {
+    setVersion((v) => v + 1);
+    const token = getToken();
+    if (token) fetchMe(token).then(setUser).catch(() => {});
+  };
 
   useEffect(() => {
     const token = getToken();
