@@ -3,7 +3,6 @@ import {
   Link,
   useNavigate,
   useParams,
-  useSearchParams,
 } from "react-router-dom";
 import { getToken } from "../api/auth";
 import { ApiError } from "../api/client";
@@ -23,8 +22,6 @@ import "../styles/learn.css";
 export default function LearnPage() {
   const { stageId } = useParams();
   const navigate = useNavigate();
-  const [params] = useSearchParams();
-  const cameraOn = params.get("camera") !== "off";
 
   const [stage, setStage] = useState<StageDetail | null>(null);
   const [error, setError] = useState("");
@@ -45,7 +42,7 @@ export default function LearnPage() {
   }, [stageId]);
 
   const card = stage?.cards[index] ?? null;
-  const { videoRef, status } = useCamera(cameraOn && stage !== null);
+  const { videoRef, status } = useCamera(stage !== null);
 
   const handleResult = useCallback((result: FingerspellingResult) => {
     if (result.hand_detected && result.accuracy !== null) {
@@ -67,7 +64,7 @@ export default function LearnPage() {
   const { result, error: cameraError } = useFingerspelling(
     videoRef,
     card?.text ?? null,
-    cameraOn && status === "ready",
+    status === "ready",
     handleResult,
   );
 
@@ -96,13 +93,7 @@ export default function LearnPage() {
     <main className="learn">
       <div className="learn__top">
         <section className="learn__stage" aria-label="따라 하기">
-          {cameraOn ? (
-            <CameraView videoRef={videoRef} status={status} hint={hint} />
-          ) : (
-            <p className="learn__nocamera">
-              카메라 없이 시범을 보며 익혀요 (기록은 저장되지 않아요)
-            </p>
-          )}
+          <CameraView videoRef={videoRef} status={status} hint={hint} />
           <div className="learn__word">{card?.text}</div>
           <ul className="learn__chips" aria-label="단어 선택">
             {stage.cards.map((c, i) => (
@@ -123,37 +114,29 @@ export default function LearnPage() {
           </ul>
         </section>
 
+        <div className="learn__actions">
+          <button
+            type="button"
+            className="learn__quiz"
+            onClick={() => navigate(`/stages/${stage.id}/quiz`)}
+          >
+            문제 풀이
+            <img src={arrowIcon} alt="" />
+          </button>
+        </div>
+
         <div className="learn__side">
           <DemoPanel
             videoUrl={card?.video_url ?? null}
             description={card?.description}
           />
-          {cameraOn && (
-            <AccuracyPanel
-              accuracy={result?.hand_detected ? result.accuracy : null}
-            />
-          )}
+          <AccuracyPanel
+            accuracy={result?.hand_detected ? result.accuracy : null}
+          />
         </div>
       </div>
 
-      <div className="learn__actions">
-        {/* TODO: 시범 영상이 준비되면 다시 재생 */}
-        <button type="button" className="learn__replay" disabled>
-          시범 다시보기
-        </button>
-        <button
-          type="button"
-          className="learn__quiz"
-          onClick={() => navigate(`/stages/${stage.id}/quiz`)}
-          disabled={!cameraOn}
-          title={cameraOn ? undefined : "카메라를 켠 학습에서만 풀 수 있어요"}
-        >
-          문제 풀이
-          <img src={arrowIcon} alt="" />
-        </button>
-      </div>
-
-      {cameraOn && <AttemptList attempts={attempts} />}
+      <AttemptList attempts={attempts} />
     </main>
   );
 }

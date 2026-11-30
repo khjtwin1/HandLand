@@ -51,14 +51,6 @@ export default function StagePanel({ stage }: { stage: MapStage }) {
         >
           {stage.status === "cleared" ? "다시 연습하기" : "이어서 연습하기"}
         </button>
-        <button
-          type="button"
-          className="stage-panel__button stage-panel__button--sub"
-          disabled={closed}
-          onClick={() => navigate(`/stages/${stage.id}/learn?camera=off`)}
-        >
-          카메라 없이 학습하기
-        </button>
       </div>
     </aside>
   );

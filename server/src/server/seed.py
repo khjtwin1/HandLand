@@ -2,11 +2,17 @@
 기본 데이터 넣기 (여러 번 실행해도 중복으로 안 들어감)
 실행(server/ 폴더에서): uv run python -m server.seed
 """
+import json
+from pathlib import Path
+
 from sqlalchemy import text
 
 from server import models  # noqa: F401
 from server.database import Base, SessionLocal, engine
 from server.models import Card, Item, Stage, StageCard, Theme, UserItem
+
+# 지문자 시범 영상 주소와 수형 설명 (국립국어원 한국수어사전, 출처·이용 조건은 JSON 맨 위에 적어 둠)
+DEMO_FILE = Path(__file__).resolve().parents[2] / "data" / "fingerspelling_demo.json"
 
 # 스테이지(섬) 구성: (스테이지 제목, 설명, [배울 글자들])
 LETTER_STAGES = [
@@ -72,6 +78,18 @@ def seed_learning(db):
                 db.flush()
             if db.get(StageCard, (stage.id, card.id)) is None:
                 db.add(StageCard(stage_id=stage.id, card_id=card.id, order_no=order_no))
+
+    # 시범 영상 주소와 동작(수형) 설명 채우기: 다시 실행하면 최신 값으로 갱신
+    demo = json.loads(DEMO_FILE.read_text(encoding="utf-8"))["letters"]
+    filled = 0
+    for letter, info in demo.items():
+        card = db.query(Card).filter_by(theme_id=theme.id, kind="letter", text=letter).first()
+        if card is None:
+            continue
+        card.video_url = info["video_url"]
+        card.description = info["description"]
+        filled += 1
+    print(f"지문자 시범 영상·수형 설명: {filled}개 채움")
 
     quest_no = len(LETTER_STAGES) + 1
     quest = db.query(Stage).filter_by(theme_id=theme.id, chapter_no=quest_no).first()

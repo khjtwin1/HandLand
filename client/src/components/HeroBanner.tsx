@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import arrowBlue from "../assets/icons/arrow-right-blue.svg";
-import arrowWhite from "../assets/icons/arrow-right-white.svg";
 import mascotImage from "../assets/mascot.svg";
 import type { ContinueInfo } from "../api/learning";
 import ProgressBar from "./ProgressBar";
@@ -58,15 +57,8 @@ export default function HeroBanner({ info }: HeroBannerProps) {
             className="hero-banner__button hero-banner__button--fill"
             to={`/stages/${info.stage_id}/learn`}
           >
-            카메라로 이어하기
+            이어하기
             <img src={arrowBlue} alt="" />
-          </Link>
-          <Link
-            className="hero-banner__button hero-banner__button--outline"
-            to={`/stages/${info.stage_id}/learn?camera=off`}
-          >
-            카메라없이 학습하기
-            <img src={arrowWhite} alt="" />
           </Link>
         </div>
       </div>

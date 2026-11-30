@@ -121,7 +121,8 @@ def room_state(db: Session, room: GameRoom, user: User) -> dict:
                            for p in players if p["user_id"] == q.winner_id), None)
         state["question"] = {
             "number": tl["index"] + 1, "total": room.question_count,
-            "card": {"id": card.id, "kind": card.kind, "text": card.text, "video_url": card.video_url},
+            "card": {"id": card.id, "kind": card.kind, "text": card.text, "video_url": card.video_url,
+                     "description": card.description},
             "winner": winner,               # 이미 누가 맞혔으면 표시
         }
 

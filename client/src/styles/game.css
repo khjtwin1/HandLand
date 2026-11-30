@@ -239,17 +239,20 @@
 /* 게임 진행 */
 .room-play {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 440px;
-  gap: 40px;
+  grid-template-columns: minmax(0, 851px) minmax(0, 429px);
+  gap: 30px;
+  max-width: 1358px;
   min-height: 100vh;
-  padding: 40px 60px;
+  margin: 0 auto;
+  padding: 40px 24px;
 }
 
 .room-play__main {
   position: relative;
-  min-height: 800px;
+  aspect-ratio: 4 / 3;
+  align-self: start;
   overflow: hidden;
-  border-radius: 100px;
+  border-radius: 26px;
   background: #171f29;
 }
 
@@ -267,18 +270,18 @@
 
 .room-play__word {
   position: absolute;
-  top: 46px;
+  top: 31px;
   left: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 260px;
-  height: 110px;
-  padding: 0 48px;
-  border-radius: 109px;
+  min-width: 160px;
+  height: 66px;
+  padding: 0 24px;
+  border-radius: 54px;
   background: var(--color-bg);
   font-family: var(--font-title);
-  font-size: 56px;
+  font-size: 27px;
   font-weight: 700;
   transform: translateX(-50%);
 }
@@ -297,12 +300,12 @@
 }
 
 .room-play__notice {
-  top: 180px;
+  top: 110px;
 }
 
 .room-play__winner {
   top: 50%;
-  font-size: 28px;
+  font-size: 22px;
 }
 
 .room-play__overlay {
@@ -322,7 +325,7 @@
 .room-play__overlay h2 {
   margin: 0;
   font-family: var(--font-title);
-  font-size: 44px;
+  font-size: 34px;
 }
 
 .room-play__overlay ul {
@@ -336,15 +339,15 @@
 .room-play__count {
   margin: 0;
   font-family: var(--font-title);
-  font-size: 200px;
+  font-size: 120px;
   line-height: 1;
 }
 
 .room-play__accuracy {
   position: absolute;
-  right: 60px;
-  bottom: 30px;
-  left: 60px;
+  right: 24px;
+  bottom: 22px;
+  left: 24px;
   display: grid;
   grid-template-columns: 52px 1fr 44px;
   gap: 16px;

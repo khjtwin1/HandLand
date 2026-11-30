@@ -15,12 +15,19 @@
   display: grid;
   grid-template-columns: minmax(0, 851px) minmax(0, 429px);
   gap: 30px;
+  margin-bottom: 36px;
+}
+
+.learn__stage {
+  grid-column: 1;
+  grid-row: 1;
 }
 
 /* 카메라 패널 */
 .learn__stage {
   position: relative;
-  min-height: 482px;
+  aspect-ratio: 4 / 3;
+  align-self: start;
   overflow: hidden;
   border-radius: 26px;
   background: #171f29;
@@ -58,26 +65,16 @@
   transform: translateX(-50%);
 }
 
-.learn__nocamera {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0;
-  color: #c8ced6;
-}
-
+/* 단어 목록은 오른쪽 아래에 붙여서 가운데 안내 문구와 겹치지 않게 해요 */
 .learn__chips {
   position: absolute;
   right: 24px;
   bottom: 20px;
-  left: 24px;
   z-index: 1;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  justify-content: center;
+  justify-content: flex-end;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -97,21 +94,23 @@
   color: var(--color-on-primary);
 }
 
+/* 오른쪽 패널은 두 줄에 걸쳐서, 문제 풀이 버튼 아래쪽이 일치도 상자 아래쪽과 맞아요 */
 .learn__side {
   display: flex;
   flex-direction: column;
   gap: 17px;
+  justify-content: space-between;
+  grid-column: 2;
+  grid-row: 1 / span 2;
 }
 
 .learn__actions {
-  display: flex;
-  gap: 12px;
-  justify-content: flex-end;
-  width: calc(100% - 459px);
-  margin: 18px 0 62px;
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+  justify-self: end;
 }
 
-.learn__replay,
 .learn__quiz {
   display: inline-flex;
   gap: 10px;
@@ -126,17 +125,11 @@
   cursor: pointer;
 }
 
-.learn__replay {
-  background: var(--color-chip);
-  color: var(--color-text);
-}
-
 .learn__quiz {
   background: #004fe0;
   color: var(--color-on-primary);
 }
 
-.learn__replay:disabled,
 .learn__quiz:disabled {
   background: var(--color-chip);
   color: var(--color-text-muted);
@@ -148,7 +141,10 @@
     grid-template-columns: 1fr;
   }
 
+  .learn__stage,
+  .learn__side,
   .learn__actions {
-    width: 100%;
+    grid-column: auto;
+    grid-row: auto;
   }
 }

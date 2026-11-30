@@ -78,17 +78,20 @@
 
 .quiz__body {
   display: grid;
-  grid-template-columns: minmax(0, 1342px) minmax(0, 429px);
-  gap: 20px;
-  padding: 42px 64px 0 65px;
+  grid-template-columns: minmax(0, 851px) minmax(0, 429px);
+  gap: 30px;
+  max-width: 1358px;
+  margin: 0 auto;
+  padding: 42px 24px 0;
 }
 
 /* 카메라 패널 */
 .quiz__main {
   position: relative;
-  min-height: 807px;
+  aspect-ratio: 4 / 3;
+  align-self: start;
   overflow: hidden;
-  border-radius: 39px;
+  border-radius: 26px;
   background: #171f29;
 }
 
@@ -106,25 +109,25 @@
 
 .quiz__word {
   position: absolute;
-  top: 46px;
+  top: 31px;
   left: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 213px;
-  height: 88px;
-  padding: 0 36px;
-  border-radius: 109px;
+  min-width: 160px;
+  height: 66px;
+  padding: 0 24px;
+  border-radius: 54px;
   background: var(--color-bg);
   font-family: var(--font-title);
-  font-size: 36px;
+  font-size: 27px;
   font-weight: 700;
   transform: translateX(-50%);
 }
 
 .quiz__remaining {
   position: absolute;
-  top: 150px;
+  top: 110px;
   left: 50%;
   margin: 0;
   color: var(--color-on-primary);
@@ -133,15 +136,15 @@
 
 .quiz__pill {
   position: absolute;
-  right: 59px;
-  bottom: 86px;
+  right: 24px;
+  bottom: 64px;
   display: flex;
-  gap: 19px;
+  gap: 16px;
   align-items: center;
   justify-content: center;
-  width: 391px;
-  height: 76px;
-  border-radius: 42px;
+  width: 340px;
+  height: 60px;
+  border-radius: 32px;
   background: rgba(255, 255, 255, 0.24);
   backdrop-filter: blur(19px);
   color: var(--color-on-primary);
@@ -179,9 +182,9 @@
 /* 일치율 막대 */
 .quiz__accuracy {
   position: absolute;
-  right: 60px;
-  bottom: 30px;
-  left: 59px;
+  right: 24px;
+  bottom: 22px;
+  left: 24px;
   display: grid;
   grid-template-columns: 52px 1fr;
   gap: 16px;
@@ -232,7 +235,7 @@
 /* 콤보 카드 */
 .quiz__combo {
   position: relative;
-  width: 433px;
+  width: 100%;
   max-width: none;
   height: 134px;
   overflow: hidden;
@@ -359,8 +362,10 @@
 .quiz__bottom {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 24px 64px 0 65px;
+  justify-content: flex-end;
+  max-width: 1358px;
+  margin: 0 auto;
+  padding: 24px 24px 0;
 }
 
 .quiz__bottom > div {
@@ -417,8 +422,4 @@
   .quiz__body {
     grid-template-columns: 1fr;
   }
-}
-
-.quiz__accuracy[hidden] {
-  display: none;
 }
