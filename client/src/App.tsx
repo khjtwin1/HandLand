@@ -9,9 +9,8 @@ import HomePage from "./pages/HomePage";
 import LearnPage from "./pages/LearnPage";
 import LoginPage from "./pages/LoginPage";
 import MapPage from "./pages/MapPage";
-import PracticePage from "./pages/PracticePage";
+import MyPage from "./pages/MyPage";
 import QuizPage from "./pages/QuizPage";
-import ReportPage from "./pages/ReportPage";
 import RoomPage from "./pages/RoomPage";
 import SignupPage from "./pages/SignupPage";
 import "./styles/app.css";
@@ -57,10 +56,12 @@ function App() {
             <Route element={<AppLayout />}>
               <Route path="/" element={<HomePage />} />
               <Route path="/map" element={<MapPage />} />
-              <Route path="/practice" element={<PracticePage />} />
+              {/* 수어연습은 탐험 지도로 합쳐졌어요 */}
+              <Route path="/practice" element={<Navigate to="/map" replace />} />
+              <Route path="/mypage" element={<MyPage />} />
               <Route path="/stages/:stageId/learn" element={<LearnPage />} />
               <Route path="/closet" element={<ClosetPage />} />
-              <Route path="/report" element={<ReportPage />} />
+              <Route path="/report" element={<Navigate to="/mypage" replace />} />
               <Route path="/game" element={<GamePage />} />
             </Route>
           </Route>

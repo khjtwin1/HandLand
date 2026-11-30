@@ -6,10 +6,8 @@ import "../styles/components/Header.css";
 
 const MENUS = [
   { to: "/map", label: "탐험 지도" },
-  { to: "/practice", label: "수어연습" },
   { to: "/closet", label: "캐릭터 꾸미기" },
   { to: "/game", label: "게임 플레이" },
-  { to: "/report", label: "학습 리포트" },
 ];
 
 // 상단 메뉴

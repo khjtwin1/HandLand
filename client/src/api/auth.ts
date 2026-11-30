@@ -75,3 +75,30 @@ export async function signup(
   });
   return login(loginId, password);
 }
+
+// 회원 탈퇴: 비밀번호를 한 번 더 확인해요
+export function deleteAccount(token: string, password: string) {
+  return request<{ message: string }>("/auth/me", {
+    method: "DELETE",
+    body: { password },
+    token,
+  });
+}
+
+// 비밀번호 변경: 현재 비밀번호를 확인하고 새 비밀번호로 바꿔요
+export function changePassword(
+  token: string,
+  currentPassword: string,
+  newPassword: string,
+  newPasswordConfirm: string,
+) {
+  return request<{ message: string }>("/auth/password", {
+    method: "POST",
+    body: {
+      current_password: currentPassword,
+      new_password: newPassword,
+      new_password_confirm: newPasswordConfirm,
+    },
+    token,
+  });
+}
