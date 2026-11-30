@@ -68,10 +68,11 @@
   height: 24px;
 }
 
-/* 진행중: 노란 테두리와 번짐 */
+/* 진행중: 지금 해야 하는 스테이지에만 노란 원을 그려요 (나머지는 모두 파란색) */
 .stage-node--current {
   width: 48px;
   height: 48px;
+  overflow: visible;
   border-color: #ffc933;
   box-shadow: 0 0 0 8px rgba(255, 201, 51, 0.4);
 }

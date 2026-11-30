@@ -12,26 +12,21 @@ interface StageMapProps {
 }
 
 // 섬 그림(1025 x 868) 위의 스테이지 자리: [x%, y%]
-// 일러스트에 발판이 6개(마지막은 별이 있는 목표 지점)라서 그 위치에 맞춰 올려요.
-const PLATFORMS: [number, number][] = [
-  [11.5, 63.5], // 01 왼쪽 아래
-  [22.9, 36.7], // 02 왼쪽 위
+// 일러스트에 파란 발판이 8개(8번째는 별이 있는 목표 지점)라서 그 위치에 맞춰 올려요.
+const POSITIONS: [number, number][] = [
+  [11.5, 63.6], // 01 왼쪽 아래
+  [22.9, 36.6], // 02 왼쪽 위
   [50.7, 56.1], // 03 가운데
-  [59.5, 34.6], // 04 가운데 위
-  [78.0, 56.4], // 05 오른쪽
-];
-const GOAL: [number, number] = [80.0, 22.5]; // 목표(대륙 클리어) 발판
-// 스테이지가 6개보다 많을 때는 해변에 자리를 더 만들어요 (TODO: 일러스트에 발판 추가되면 교체)
-const EXTRA: [number, number][] = [
-  [85.0, 73.0],
-  [62.0, 82.0],
+  [65.4, 73.2], // 04 앞쪽 잔디
+  [78.0, 56.5], // 05 오른쪽
+  [59.5, 34.6], // 06 가운데 위
+  [85.5, 33.8], // 07 오른쪽 위
+  [80.0, 22.5], // 08 목표(대륙 클리어) 발판
 ];
 
-// 스테이지 번호(0부터)에 맞는 화면 위치
-function positionOf(index: number, total: number): [number, number] {
-  if (index === total - 1) return GOAL;
-  if (index < PLATFORMS.length) return PLATFORMS[index];
-  return EXTRA[index - PLATFORMS.length] ?? EXTRA[EXTRA.length - 1];
+// 스테이지 번호(0부터)에 맞는 화면 위치 (8개를 넘으면 마지막 자리 사용)
+function positionOf(index: number): [number, number] {
+  return POSITIONS[Math.min(index, POSITIONS.length - 1)];
 }
 
 const STATUS_LABEL = {
@@ -54,7 +49,7 @@ export default function StageMap({
       <ul className="stage-map__nodes">
         {stages.map((stage, i) => {
           const isLast = i === stages.length - 1;
-          const [x, y] = positionOf(i, stages.length);
+          const [x, y] = positionOf(i);
           const classes = [
             "stage-node",
             `stage-node--${stage.status}`,
