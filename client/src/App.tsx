@@ -53,8 +53,9 @@ function App() {
             <Route path="/stages/:stageId/quiz" element={<QuizPage />} />
             {/* 게임 방(대기실, 진행)도 상단 메뉴 없는 전체 화면 */}
             <Route path="/game/:code" element={<RoomPage />} />
+            {/* 메인 화면도 상단 메뉴 없이 전체 화면으로 */}
+            <Route path="/" element={<HomePage />} />
             <Route element={<AppLayout />}>
-              <Route path="/" element={<HomePage />} />
               <Route path="/map" element={<MapPage />} />
               {/* 수어연습은 탐험 지도로 합쳐졌어요 */}
               <Route path="/practice" element={<Navigate to="/map" replace />} />
