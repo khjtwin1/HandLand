@@ -170,7 +170,10 @@ export default function RoomPlay({ room, myId }: RoomPlayProps) {
         </ol>
 
         <p className="room-play__score">score {me?.score ?? 0}</p>
-        <DemoPanel videoUrl={question?.card.video_url ?? null} />
+        <DemoPanel
+          videoUrl={question?.card.video_url ?? null}
+          description={question?.card.description}
+        />
       </aside>
     </main>
   );

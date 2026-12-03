@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import Button from "./Button";
 import "../styles/components/ProfileMenu.css";
@@ -54,6 +55,13 @@ export default function ProfileMenu() {
           <p className="profile-menu__info">
             Lv.{user.level} · 핸드코인 {user.coins}
           </p>
+          <Link
+            className="profile-menu__link"
+            to="/mypage"
+            onClick={() => setOpen(false)}
+          >
+            마이페이지
+          </Link>
           <Button
             variant="outline"
             fullWidth

@@ -1,8 +1,6 @@
 /* 학습 리포트 */
 .report {
-  max-width: 1252px;
-  margin: 0 auto;
-  padding: 70px 24px 100px;
+  margin: 8px 0 0;
 }
 
 .report__message {
@@ -17,7 +15,7 @@
   justify-content: space-between;
 }
 
-.report__header h1 {
+.report__title {
   margin: 0;
   font-family: var(--font-title);
   font-size: 40px;

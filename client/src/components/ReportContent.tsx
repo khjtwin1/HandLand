@@ -4,14 +4,14 @@ import { getToken } from "../api/auth";
 import { ApiError } from "../api/client";
 import { downloadReportCsv, fetchReport } from "../api/learning";
 import type { Report, ReportPeriod } from "../api/learning";
-import StatCard from "../components/StatCard";
-import TrendChart from "../components/TrendChart";
+import StatCard from "./StatCard";
+import TrendChart from "./TrendChart";
 import "../styles/report.css";
 
 const signed = (n: number) => (n > 0 ? `+${n}` : `${n}`);
 
-// 학습 리포트 화면
-export default function ReportPage() {
+// 학습 리포트 내용(마이페이지 안에 들어가요)
+export default function ReportContent() {
   const [period, setPeriod] = useState<ReportPeriod>("week");
   const [report, setReport] = useState<Report | null>(null);
   const [error, setError] = useState("");
@@ -40,11 +40,11 @@ export default function ReportPage() {
 
   if (error || report === null) {
     return (
-      <main className="report">
+      <section className="report" aria-label="학습 리포트">
         <p className="report__message" role={error ? "alert" : undefined}>
           {error || "불러오는 중..."}
         </p>
-      </main>
+      </section>
     );
   }
 
@@ -53,10 +53,10 @@ export default function ReportPage() {
   const unit = period === "week" ? "주" : "개월";
 
   return (
-    <main className="report">
+    <section className="report" aria-label="학습 리포트">
       <header className="report__header">
         <div>
-          <h1>학습 리포트</h1>
+          <h2 className="report__title">학습 리포트</h2>
           <p>
             {Number(month)}월 {Number(day)}일 기준 최근 8{unit}
           </p>
@@ -163,6 +163,6 @@ export default function ReportPage() {
           </section>
         </div>
       </div>
-    </main>
+    </section>
   );
 }

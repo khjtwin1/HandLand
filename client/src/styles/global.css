@@ -1,8 +1,10 @@
 /* 폰트 연결 */
+/* 제목·로고 글씨체: 밝은성모 스마일라식체 (눈누, 상업적 이용·웹폰트 가능 / 출처: 밝은성모안과)
+   Regular 하나뿐이라 굵기를 범위로 지정해서, 굵게(700) 써도 억지로 두껍게 만들지 않아요 */
 @font-face {
-  font-family: 'HSYeolumMulbit';
-  src: url('../fonts/HSYeolumMulbit.ttf') format('truetype');
-  font-weight: 700; /* 파일이 Bold 하나뿐이라 700으로 지정 */
+  font-family: 'BSMSmileLasik';
+  src: url('../fonts/BSMSmileLasik-Regular.woff2') format('woff2');
+  font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
@@ -59,7 +61,7 @@
   --color-pass-line: #59ac79;
   --color-retry: #e70000;
 
-  --font-title: 'HSYeolumMulbit', 'Pretendard', sans-serif;
+  --font-title: 'BSMSmileLasik', 'Pretendard', sans-serif;
   --font-body: 'Pretendard', system-ui, -apple-system, 'Apple SD Gothic Neo', sans-serif;
 
   --radius-pill: 130px;

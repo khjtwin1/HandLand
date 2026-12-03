@@ -46,3 +46,17 @@
   height: 44px;
   font-size: 16px;
 }
+
+.profile-menu__link {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  margin-bottom: 8px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: var(--color-primary-soft);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+}

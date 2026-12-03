@@ -22,7 +22,13 @@ export interface RoomPlayerInfo {
 export interface RoomQuestion {
   number: number;
   total: number;
-  card: { id: number; kind: CardKind; text: string; video_url: string | null };
+  card: {
+    id: number;
+    kind: CardKind;
+    text: string;
+    video_url: string | null;
+    description: string | null;
+  };
   winner: { user_id: number; name: string } | null; // 이미 맞힌 사람
 }
 

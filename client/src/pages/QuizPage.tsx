@@ -11,11 +11,8 @@ import heartOutlined from "../assets/icons/heart-outlined.svg";
 import noSymbolIcon from "../assets/icons/no-symbol.svg";
 import pauseIcon from "../assets/icons/play-pause.svg";
 import plusIcon from "../assets/icons/plus.svg";
-import replayIcon from "../assets/icons/replay.svg";
 import CameraView from "../components/CameraView";
 import CheerPopup from "../components/CheerPopup";
-import DemoPanel from "../components/DemoPanel";
-import SignChoice from "../components/SignChoice";
 import QuizResultModal from "../components/QuizResultModal";
 import { CLEAR_AT, COMBO_BONUS_AT, MAX_LIVES } from "../constants/rules";
 import { useAuth } from "../hooks/useAuth";
@@ -25,21 +22,6 @@ import { useQuiz } from "../hooks/useQuiz";
 import "../styles/quiz.css";
 
 const CHEER_MS = 1000; // 정답 팝업 보여 주는 시간
-const CHOICE_CHEER_MS = 2500; // 카메라 없이 풀 때
-const CHOICE_COUNT = 3; // 카메라 없이 풀 때 나오는 보기 수
-
-function buildOptions(
-  cards: StageDetail["cards"],
-  answer: StageDetail["cards"][number],
-) {
-  const seen = new Set([answer.id]);
-  const others = cards.filter((c) => !seen.has(c.id) && seen.add(c.id));
-  const rank = (id: number) => (id * 9301 + answer.id * 49297) % 233280;
-  const picked = [...others]
-    .sort((a, b) => rank(a.id) - rank(b.id))
-    .slice(0, CHOICE_COUNT - 1);
-  return [answer, ...picked].sort((a, b) => rank(a.id + 7) - rank(b.id + 7));
-}
 
 export default function QuizPage() {
   const { stageId } = useParams();
@@ -100,9 +82,7 @@ function QuizRound({
   const card = stage.cards[state.index];
   const playing = state.status === "playing";
   const finished = state.status === "clear" || state.status === "over";
-  const [choiceMode, setChoiceMode] = useState(false);
-  const [wrongPick, setWrongPick] = useState<number | null>(null);
-  const { videoRef, status: cameraStatus } = useCamera(!choiceMode);
+  const { videoRef, status: cameraStatus } = useCamera(true);
 
   const handleResult = useCallback(
     (r: FingerspellingResult) => {
@@ -114,7 +94,7 @@ function QuizRound({
   const { result: live } = useFingerspelling(
     videoRef,
     card?.text ?? null,
-    playing && !state.passed && !choiceMode && cameraStatus === "ready",
+    playing && !state.passed && cameraStatus === "ready",
     handleResult,
   );
 
@@ -132,28 +112,9 @@ function QuizRound({
   // 정답
   useEffect(() => {
     if (!playing || !state.passed) return;
-    const timer = setTimeout(
-      () => dispatch({ type: "next" }),
-      choiceMode ? CHOICE_CHEER_MS : CHEER_MS,
-    );
+    const timer = setTimeout(() => dispatch({ type: "next" }), CHEER_MS);
     return () => clearTimeout(timer);
-  }, [playing, state.passed, state.index, choiceMode, dispatch]);
-
-  // 오답
-  useEffect(() => {
-    if (wrongPick === null) return;
-    const timer = setTimeout(() => {
-      setWrongPick(null);
-      dispatch({ type: "skip" });
-    }, CHOICE_CHEER_MS);
-    return () => clearTimeout(timer);
-  }, [wrongPick, dispatch]);
-
-  const onPick = (cardId: number) => {
-    if (!card || state.passed || wrongPick !== null) return;
-    if (cardId === card.id) dispatch({ type: "accuracy", accuracy: 100 });
-    else setWrongPick(cardId);
-  };
+  }, [playing, state.passed, state.index, dispatch]);
 
   // 게임 끝
   useEffect(() => {
@@ -182,7 +143,6 @@ function QuizRound({
       );
   }, [finished, state.bests, stage.id, setUser]);
 
-  const options = card ? buildOptions(stage.cards, card) : [];
   const nextCards = stage.cards.slice(state.index + 1, state.index + 3);
   const accuracy = live?.hand_detected ? Math.round(live.accuracy ?? 0) : 0;
   const bonus = state.combo >= COMBO_BONUS_AT;
@@ -221,24 +181,13 @@ function QuizRound({
 
       <div className="quiz__body">
         <section className="quiz__main" aria-label="문제">
-          {choiceMode ? (
-            <SignChoice
-              options={options}
-              picked={wrongPick}
-              disabled={!playing || state.passed || wrongPick !== null}
-              onPick={onPick}
-            />
-          ) : (
-            <CameraView
-              videoRef={videoRef}
-              status={cameraStatus}
-              hint={
-                live && !live.hand_detected
-                  ? "손이 보이게 해 주세요"
-                  : undefined
-              }
-            />
-          )}
+          <CameraView
+            videoRef={videoRef}
+            status={cameraStatus}
+            hint={
+              live && !live.hand_detected ? "손이 보이게 해 주세요" : undefined
+            }
+          />
           <div className="quiz__word">{card?.text}</div>
           {timeLimit && (
             <p className="quiz__remaining">남은 시간 {state.remaining}초</p>
@@ -273,7 +222,7 @@ function QuizRound({
             </button>
           </div>
 
-          <div className="quiz__accuracy" hidden={choiceMode}>
+          <div className="quiz__accuracy">
             <span>{state.passed ? "성공!" : "일치율"}</span>
             <div
               className="quiz__bar"
@@ -296,11 +245,6 @@ function QuizRound({
         </section>
 
         <aside className="quiz__side">
-          <DemoPanel
-            videoUrl={card?.video_url ?? null}
-            description={card?.description}
-          />
-
           <section className="quiz__combo" aria-label="콤보">
             <p className="quiz__combo-label">콤보</p>
             <strong>{state.combo}x</strong>
@@ -354,25 +298,6 @@ function QuizRound({
 
       <div className="quiz__bottom">
         <div>
-          {/* TODO: 시범 영상이 준비되면 다시 재생 */}
-          <button
-            type="button"
-            className="quiz__button quiz__button--replay"
-            disabled
-          >
-            <img src={replayIcon} alt="" />
-            시범 다시 보기
-          </button>
-          <button
-            type="button"
-            className="quiz__button"
-            onClick={() => setChoiceMode((v) => !v)}
-            disabled={!playing || state.passed}
-          >
-            {choiceMode ? "카메라로 답하기" : "카메라 없이 단어로 답하기"}
-          </button>
-        </div>
-        <div>
           <button
             type="button"
             className="quiz__button quiz__button--skip"
@@ -394,18 +319,7 @@ function QuizRound({
       </div>
 
       {playing && state.passed && (
-        <CheerPopup
-          title={cheer.title}
-          sub={cheer.sub}
-          note={choiceMode ? card?.description : null}
-        />
-      )}
-      {wrongPick !== null && card && (
-        <CheerPopup
-          title="아쉬워요!"
-          sub={`정답은 ${card.text} 수어예요`}
-          note={card.description}
-        />
+        <CheerPopup title={cheer.title} sub={cheer.sub} />
       )}
 
       {finished && (

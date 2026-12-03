@@ -1,0 +1,129 @@
+/* 마이페이지 */
+.mypage {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 1252px;
+  margin: 0 auto;
+  padding: 70px 24px 100px;
+}
+
+.mypage__title {
+  margin: 0 0 8px;
+  font-family: var(--font-title);
+  font-size: 40px;
+}
+
+.mypage__card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  background: var(--color-bg);
+}
+
+/* 프로필은 왼쪽, 버튼 3개는 오른쪽 끝에 붙여요 (좁은 화면에서는 아래로 내려가요) */
+.mypage__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.mypage__profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.mypage__character {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+}
+
+.mypage__name {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.mypage__info {
+  margin: 4px 0 0;
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.mypage__form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mypage__warn {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text-sub);
+}
+
+.mypage__label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mypage__input {
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.mypage__error {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-danger);
+}
+
+.mypage__actions,
+.mypage__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mypage__actions {
+  margin-left: auto;
+}
+
+.mypage__actions .button {
+  height: 44px;
+  padding: 0 20px;
+  font-size: 16px;
+}
+
+/* 회원 탈퇴: 빨간색 */
+.button.mypage__danger {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.button.mypage__danger:hover,
+.button.mypage__danger[aria-expanded="true"] {
+  background: #fff0f0;
+}
+
+.mypage__notice {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-pass);
+}
+
+.button.mypage__delete-button {
+  background: var(--color-danger);
+}

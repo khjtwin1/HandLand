@@ -1,0 +1,287 @@
+/* 메인 화면: Figma 1920 x 1080 기준. 화면 크기에 맞춰 --u 로 같이 줄고 늘어요 */
+.main {
+  --u: min(calc(100vw / 1920), calc(100vh / 1080));
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  min-height: 560px;
+  overflow: hidden;
+  color: #fff;
+  /* 배경 이미지가 뜨기 전에도 비슷한 색이 보이게 */
+  background: linear-gradient(90deg, #3f6fd8 0%, #6f9be8 30%, #bcd6f5 60%, #eaf3ff 100%);
+}
+
+/* 링크 기본 밑줄 없애기 */
+.main a {
+  text-decoration: none;
+}
+
+.main__bg,
+.main__character {
+  position: absolute;
+  object-fit: cover;
+}
+
+.main__bg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 큰 캐릭터: 오른쪽 아래에 */
+.main__character {
+  top: 14.77%;
+  left: 50.41%;
+  width: 36.68%;
+  height: 75.68%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* 로고 */
+.main__logo {
+  position: absolute;
+  top: 3.7%;
+  left: 3.75%;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 12);
+}
+
+.main__logo-image {
+  width: calc(var(--u) * 52);
+  height: calc(var(--u) * 50);
+  object-fit: contain;
+}
+
+.main__logo-text {
+  font-family: var(--font-title);
+  font-size: calc(var(--u) * 30);
+  color: #fff;
+  text-shadow:
+    0 calc(var(--u) * 3) 0 #2557d6,
+    0 calc(var(--u) * 5) 0 #1c45b0;
+}
+
+/* 왼쪽 메뉴 */
+.main__menu {
+  position: absolute;
+  top: 50%;
+  left: 5%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--u) * 54);
+}
+
+.main__continue {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 10);
+  height: calc(var(--u) * 48);
+  padding: 0 calc(var(--u) * 20) 0 calc(var(--u) * 8);
+  border-radius: var(--radius-pill);
+  background: #fff;
+  box-shadow: 0 calc(var(--u) * 4) calc(var(--u) * 12) rgb(28 69 176 / 0.25);
+}
+
+.main__continue-play {
+  width: calc(var(--u) * 34);
+  height: calc(var(--u) * 34);
+}
+
+.main__continue-title {
+  font-size: calc(var(--u) * 18);
+  font-weight: 700;
+  color: #1d4ed8;
+}
+
+.main__continue-desc {
+  font-size: calc(var(--u) * 15);
+  font-weight: 700;
+  color: #4e5968;
+}
+
+.main__title-link {
+  font-family: var(--font-title);
+  font-size: calc(var(--u) * 72);
+  line-height: normal;
+  color: #fff;
+}
+
+.main__title-link:hover,
+.main__title-link:focus-visible {
+  opacity: 0.85;
+}
+
+/* 보조 메뉴 */
+.main__sub-menu {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 19);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.main__sub-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: calc(var(--u) * 21);
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+}
+
+.main__sub-link:hover,
+.main__sub-link:focus-visible {
+  text-decoration: underline;
+}
+
+/* 아직 화면이 없는 메뉴 */
+.main__sub-link--soon {
+  cursor: default;
+  opacity: 0.75;
+}
+
+.main__sub-link--soon:hover {
+  text-decoration: none;
+}
+
+/* 오른쪽 위 프로필 */
+.main__profile {
+  position: absolute;
+  top: 3.15%;
+  right: 3.33%;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 10);
+}
+
+.main__coin,
+.main__card,
+.main__notice,
+.main__small-button {
+  background: #fff;
+  box-shadow: 0 calc(var(--u) * 4) calc(var(--u) * 12) rgb(28 69 176 / 0.18);
+}
+
+.main__coin {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 8);
+  height: calc(var(--u) * 48);
+  margin: 0;
+  padding: 0 calc(var(--u) * 20) 0 calc(var(--u) * 12);
+  border-radius: var(--radius-pill);
+  font-size: calc(var(--u) * 17);
+  font-weight: 700;
+  color: #191f28;
+}
+
+.main__coin-icon {
+  width: calc(var(--u) * 32);
+  height: calc(var(--u) * 32);
+}
+
+.main__card {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 10);
+  height: calc(var(--u) * 56);
+  padding: 0 calc(var(--u) * 24) 0 calc(var(--u) * 6);
+  border-radius: var(--radius-pill);
+}
+
+.main__avatar {
+  width: calc(var(--u) * 44);
+  height: calc(var(--u) * 44);
+  border-radius: 50%;
+  background: #e5f0ff;
+  object-fit: cover;
+}
+
+.main__card-text {
+  display: flex;
+  flex-direction: column;
+  color: #4e5968;
+}
+
+.main__card-name {
+  font-size: calc(var(--u) * 17);
+  font-weight: 700;
+}
+
+.main__card-level {
+  font-size: calc(var(--u) * 14);
+  font-weight: 700;
+}
+
+.main__gear {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 48);
+  height: calc(var(--u) * 48);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 calc(var(--u) * 4) calc(var(--u) * 12) rgb(28 69 176 / 0.18);
+}
+
+.main__gear-icon {
+  width: calc(var(--u) * 22);
+  height: calc(var(--u) * 22);
+}
+
+/* 아래쪽 */
+.main__notice {
+  position: absolute;
+  bottom: 3.15%;
+  left: 3.75%;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 12);
+  height: calc(var(--u) * 48);
+  margin: 0;
+  padding: 0 calc(var(--u) * 24) 0 calc(var(--u) * 10);
+  border-radius: var(--radius-pill);
+  font-size: calc(var(--u) * 16);
+  font-weight: 700;
+  color: #191f28;
+}
+
+.main__notice-tag {
+  padding: calc(var(--u) * 4) calc(var(--u) * 12);
+  border-radius: var(--radius-pill);
+  background: #ffd24a;
+  font-size: calc(var(--u) * 13);
+  color: #5c3d00;
+}
+
+.main__bottom-buttons {
+  position: absolute;
+  right: 3.33%;
+  bottom: 3.15%;
+  display: flex;
+  gap: calc(var(--u) * 10);
+}
+
+.main__small-button {
+  height: calc(var(--u) * 48);
+  padding: 0 calc(var(--u) * 24);
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-family: inherit;
+  font-size: calc(var(--u) * 15);
+  font-weight: 700;
+  color: #191f28;
+  cursor: pointer;
+}
+
+/* TODO: 도움말 화면이 생기면 disabled 를 풀어요 */
+.main__small-button:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
