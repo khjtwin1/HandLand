@@ -66,11 +66,13 @@
 /* 왼쪽 메뉴 */
 .main__menu {
   position: absolute;
-  top: 15.93%;
+  top: 50%;
   left: 5%;
+  transform: translateY(-50%);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  gap: calc(var(--u) * 54);
 }
 
 .main__continue {
@@ -101,52 +103,24 @@
   color: #4e5968;
 }
 
-.main__group {
-  margin-top: calc(var(--u) * 28);
-}
-
-.main__group-title {
-  margin: 0;
+.main__title-link {
   font-family: var(--font-title);
   font-size: calc(var(--u) * 72);
-  font-weight: 400;
-  line-height: 1.1;
+  line-height: normal;
   color: #fff;
-  text-shadow: 0 calc(var(--u) * 3) calc(var(--u) * 10) rgb(28 69 176 / 0.45);
 }
 
-.main__pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: calc(var(--u) * 12);
-  margin-top: calc(var(--u) * 14);
-}
-
-.main__pill {
-  display: inline-flex;
-  align-items: center;
-  height: calc(var(--u) * 44);
-  padding: 0 calc(var(--u) * 24);
-  border: 2px solid #fff;
-  border-radius: var(--radius-pill);
-  background: rgb(30 70 170 / 0.45);
-  font-size: calc(var(--u) * 19);
-  font-weight: 700;
-  color: #fff;
-  transition: background 0.15s;
-}
-
-.main__pill:hover,
-.main__pill:focus-visible {
-  background: rgb(255 255 255 / 0.3);
+.main__title-link:hover,
+.main__title-link:focus-visible {
+  opacity: 0.85;
 }
 
 /* 보조 메뉴 */
 .main__sub-menu {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--u) * 14);
-  margin: calc(var(--u) * 36) 0 0;
+  gap: calc(var(--u) * 19);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -159,7 +133,6 @@
   font-size: calc(var(--u) * 21);
   font-weight: 600;
   color: #fff;
-  text-shadow: 0 1px calc(var(--u) * 6) rgb(28 69 176 / 0.5);
   cursor: pointer;
 }
 

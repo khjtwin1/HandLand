@@ -75,44 +75,16 @@ export default function HomePage() {
           <span className="main__continue-desc">{continueText(info)}</span>
         </Link>
 
-        <section className="main__group" aria-labelledby="menu-learn">
-          <h2 className="main__group-title" id="menu-learn">
-            학습하기
-          </h2>
-          <div className="main__pills">
-            <Link className="main__pill" to="/map">
-              탐험 지도
-            </Link>
-            <Link className="main__pill" to={continueTo}>
-              수어 연습
-            </Link>
-            <Link className="main__pill" to="/mypage">
-              학습 리포트
-            </Link>
-          </div>
-        </section>
-
-        <section className="main__group" aria-labelledby="menu-game">
-          <h2 className="main__group-title" id="menu-game">
-            게임
-          </h2>
-          <div className="main__pills">
-            <Link className="main__pill" to="/game">
-              게임 플레이
-            </Link>
-          </div>
-        </section>
-
-        <section className="main__group" aria-labelledby="menu-character">
-          <h2 className="main__group-title" id="menu-character">
-            내 캐릭터
-          </h2>
-          <div className="main__pills">
-            <Link className="main__pill" to="/closet">
-              캐릭터 꾸미기
-            </Link>
-          </div>
-        </section>
+        {/* 큰 제목이 곧 메뉴예요 */}
+        <Link className="main__title-link" to="/map">
+          학습하기
+        </Link>
+        <Link className="main__title-link" to="/game">
+          게임
+        </Link>
+        <Link className="main__title-link" to="/closet">
+          내 캐릭터
+        </Link>
 
         <ul className="main__sub-menu">
           {SUB_MENUS.map((menu) => (
