@@ -1,17 +1,21 @@
 /* 게임 플레이 */
+/* 공용 버튼(.button--primary)과 같은 모양 */
 .game-button {
-  height: 52px;
-  padding: 0 32px;
-  border: none;
-  border-radius: 60px;
+  height: 56px;
+  padding: 0 28px;
+  border: 1.2px solid var(--color-primary);
+  border-radius: var(--radius-pill);
   background: var(--color-primary);
   font-size: 18px;
+  font-weight: 500;
   color: var(--color-on-primary);
   cursor: pointer;
 }
 
 .game-button:disabled {
-  background: #a9bfee;
+  border-color: var(--color-border);
+  background: var(--color-chip);
+  color: var(--color-text-muted);
   cursor: not-allowed;
 }
 
@@ -25,31 +29,34 @@
   color: var(--color-text-muted);
 }
 
-/* 방 만들기 / 입장 */
+/* 방 만들기 / 입장: 캐릭터 꾸미기, 마이페이지와 같은 여백, 제목, 카드, 칩 모양 */
 .game-lobby {
-  max-width: 1000px;
+  max-width: 1328px;
   margin: 0 auto;
-  padding: 60px 24px 100px;
+  padding: 107px 24px 100px;
 }
 
 .game-lobby h1 {
   margin: 0;
   font-family: var(--font-title);
-  font-size: 40px;
+  font-size: 48px;
+  line-height: 64px;
 }
 
 .game-lobby__desc {
-  margin: 12px 0 32px;
-  color: var(--color-text-muted);
+  margin: 30px 0 31px;
+  font-size: 16px;
+  color: var(--color-text-sub);
 }
 
 .game-lobby__error {
+  margin: 0 0 16px;
   color: var(--color-danger);
 }
 
 .game-lobby__grid {
   display: grid;
-  grid-template-columns: 1fr 1.3fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
   gap: 24px;
   align-items: start;
 }
@@ -57,15 +64,17 @@
 .game-lobby__card {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 28px;
+  gap: 24px;
+  padding: 32px;
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
-  background: var(--color-panel);
+  background: var(--color-bg);
 }
 
 .game-lobby__card h2 {
   margin: 0;
-  font-size: 20px;
+  font-size: 22px;
+  font-weight: 700;
 }
 
 .game-lobby__card label {
@@ -73,6 +82,7 @@
   flex-direction: column;
   gap: 8px;
   font-size: 15px;
+  font-weight: 600;
 }
 
 .game-lobby__card input[type="text"],
@@ -84,71 +94,181 @@
   border-radius: 12px;
   background: var(--color-bg);
   font-size: 18px;
+}
+
+.game-lobby__card input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+/* 참여 코드는 큼직하게 */
+.game-lobby__card input:not([type]) {
   letter-spacing: 2px;
 }
 
 .game-lobby__card fieldset {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 18px;
+  gap: 10px;
   margin: 0;
   padding: 0;
   border: none;
 }
 
 .game-lobby__card legend {
-  margin-bottom: 8px;
+  margin-bottom: 12px;
   padding: 0;
   font-size: 15px;
   font-weight: 600;
 }
 
+/* 선택지는 탐험 지도의 대륙 탭처럼 알약 모양 칩으로 (진짜 입력칸은 숨겨 둬요) */
 .game-lobby__card .game-lobby__choice {
+  position: relative;
   flex-direction: row;
   align-items: center;
   gap: 6px;
+  height: 44px;
+  padding: 0 19px;
+  border: 1.2px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--color-text-sub);
+  cursor: pointer;
+}
+
+.game-lobby__choice input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: inherit;
+}
+
+.game-lobby__card .game-lobby__choice:has(input:checked) {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.game-lobby__card .game-lobby__choice:has(input:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.game-lobby__card .game-lobby__choice:has(input:disabled) {
+  background: var(--color-panel);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
 }
 
 .game-lobby__choice small {
   color: var(--color-text-muted);
 }
 
-/* 대기실 */
+/* 좁은 화면에서는 한 줄씩 */
+@media (max-width: 900px) {
+  .game-lobby__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 대기실: 다른 화면과 같은 흰 카드, 알약 칩, 파란 버튼 */
 .room-waiting {
   display: grid;
-  grid-template-columns: 420px 1fr;
-  gap: 70px;
+  grid-template-columns: 420px minmax(0, 1fr);
+  gap: 32px;
   min-height: 100vh;
-  padding: 45px 60px;
+  padding: 48px 60px;
+  background: linear-gradient(180deg, var(--color-primary-soft) 0%, var(--color-bg) 70%);
 }
 
 .room-waiting__side {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
+}
+
+.room-waiting__card,
+.room-waiting__board {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-bg);
+  box-shadow: 0 8px 24px rgb(0 79 224 / 0.06);
+}
+
+.room-waiting__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 28px 24px;
+}
+
+.room-waiting__label {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-muted);
 }
 
 .room-waiting__code {
   margin: 0;
-  padding: 24px 20px;
-  border: 3px solid var(--color-text);
-  border-radius: 40px;
   font-family: var(--font-title);
-  font-size: 40px;
-  text-align: center;
-  word-break: keep-all;
+  font-size: 50px;
+  letter-spacing: 4px;
+  line-height: 1.1;
+  color: var(--color-primary);
+}
+
+.room-waiting__copy {
+  height: 36px;
+  padding: 0 18px;
+  border: 1.2px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.room-waiting__copy:hover {
+  background: var(--color-primary-soft);
 }
 
 .room-waiting__kind {
   margin: 0;
   font-size: 22px;
+  font-weight: 700;
   text-align: center;
 }
 
-.room-waiting__info {
+.room-waiting__chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
   margin: 0;
-  color: var(--color-text-muted);
+  padding: 0;
+  list-style: none;
+}
+
+.room-waiting__chips li {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.room-waiting__error {
+  margin: 0;
   text-align: center;
+  color: var(--color-danger);
 }
 
 .room-waiting__actions {
@@ -159,81 +279,114 @@
 }
 
 .room-waiting__start {
-  height: 120px;
-  border: 3px solid var(--color-text);
-  background: var(--color-bg);
-  font-size: 28px;
+  height: 72px;
+  border: 1.2px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  font-size: 24px;
   font-weight: 700;
+  color: var(--color-on-primary);
   cursor: pointer;
 }
 
+.room-waiting__start:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
 .room-waiting__start:disabled {
-  opacity: 0.5;
+  border-color: var(--color-border);
+  background: var(--color-chip);
+  color: var(--color-text-muted);
   cursor: not-allowed;
 }
 
 .room-waiting__hint {
   margin: 0;
+  padding: 20px;
+  border-radius: var(--radius-card);
+  background: var(--color-bg);
   text-align: center;
-  color: var(--color-text-muted);
+  color: var(--color-text-sub);
 }
 
 .room-waiting__leave {
-  height: 44px;
-  border: none;
-  border-radius: 41px;
-  background: var(--color-chip);
+  height: 48px;
+  border: 1.2px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  font-size: 16px;
+  color: var(--color-text-sub);
   cursor: pointer;
 }
 
+.room-waiting__leave:hover {
+  background: var(--color-panel);
+}
+
+/* 참여자 */
 .room-waiting__board {
-  padding: 40px 50px;
-  border: 3px solid var(--color-text);
-  border-radius: 200px 200px 200px 200px / 140px;
+  padding: 32px 36px;
 }
 
 .room-waiting__count {
-  margin: 0 0 20px;
-  text-align: center;
-  color: var(--color-text-muted);
+  margin: 0 0 24px;
+  font-size: 20px;
+  font-weight: 600;
 }
 
-.room-waiting__board ul {
+.room-waiting__count strong {
+  margin-left: 6px;
+  color: var(--color-primary);
+}
+
+.room-waiting__players {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 40px 36px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.room-waiting__board li {
+.room-waiting__player {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
   aspect-ratio: 1;
-  padding: 10px;
-  border: 3px solid var(--color-text);
-  border-radius: 28px;
+  padding: 16px;
+  border-radius: var(--radius-card);
+  background: var(--color-primary-soft);
+  font-size: 20px;
   font-weight: 600;
 }
 
-.room-waiting__board li small {
+.room-waiting__player small {
   position: absolute;
-  top: 8px;
-  right: 10px;
-  color: var(--color-primary);
-  font-size: 12px;
+  top: 14px;
+  right: 14px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  font-size: 13px;
+  color: var(--color-on-primary);
 }
 
 .room-waiting__avatar {
   flex: 1;
-  width: 70%;
+  width: 76%;
   min-height: 0;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   object-fit: contain;
+}
+
+/* 좁은 화면에서는 위아래로 */
+@media (max-width: 900px) {
+  .room-waiting {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
 }
 
 /* 게임 진행 */
