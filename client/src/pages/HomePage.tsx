@@ -80,7 +80,7 @@ export default function HomePage() {
           학습하기
         </Link>
         <Link className="main__title-link" to="/game">
-          게임
+          게임하기
         </Link>
         <Link className="main__title-link" to="/closet">
           내 캐릭터
