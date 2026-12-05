@@ -1,13 +1,12 @@
 import { Link, NavLink } from "react-router-dom";
-import searchIcon from "../assets/icons/search.svg";
 import Logo from "./Logo";
 import ProfileMenu from "./ProfileMenu";
 import "../styles/components/Header.css";
 
 const MENUS = [
-  { to: "/map", label: "탐험 지도" },
-  { to: "/closet", label: "캐릭터 꾸미기" },
-  { to: "/game", label: "게임 플레이" },
+  { to: "/map", label: "학습하기" },
+  { to: "/game", label: "게임하기" },
+  { to: "/closet", label: "내 캐릭터" },
 ];
 
 // 상단 메뉴
@@ -33,10 +32,6 @@ export default function Header() {
       </nav>
 
       <div className="header__actions">
-        {/* TODO: 검색 기능 */}
-        <button type="button" className="header__icon-button" aria-label="검색">
-          <img src={searchIcon} alt="" />
-        </button>
         <Link className="header__chip" to="/game">
           클래스 코드 입장
         </Link>

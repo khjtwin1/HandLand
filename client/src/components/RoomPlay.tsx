@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getToken } from "../api/auth";
 import { submitRoomAnswer } from "../api/rooms";
 import type { RoomState } from "../api/rooms";
@@ -15,6 +15,9 @@ interface RoomPlayProps {
   myId: number;
 }
 
+// 문제가 시작되고 시범 영상이 나오기까지 기다리는 시간(ms)
+const DEMO_DELAY = 5000;
+
 // 게임 진행
 export default function RoomPlay({ room, myId }: RoomPlayProps) {
   const question = room.phase === "question" ? room.question : undefined;
@@ -30,6 +33,15 @@ export default function RoomPlay({ room, myId }: RoomPlayProps) {
   const number = question?.number ?? null;
   const solved = question?.winner !== null && question?.winner !== undefined;
   const iWon = question?.winner?.user_id === myId;
+
+  // 시범 영상은 문제 시작 5초 뒤에 보여줘요 (바로 보이면 영상만 보고 기다리게 돼서)
+  const [demoNumber, setDemoNumber] = useState<number | null>(null);
+  useEffect(() => {
+    if (number === null) return;
+    const timer = setTimeout(() => setDemoNumber(number), DEMO_DELAY);
+    return () => clearTimeout(timer);
+  }, [number]);
+  const showDemo = number !== null && (demoNumber === number || solved);
 
   const live = shot?.n === number ? shot.live : null;
   const message = shot?.n === number ? shot.message : "";
@@ -147,32 +159,38 @@ export default function RoomPlay({ room, myId }: RoomPlayProps) {
       </section>
 
       <aside className="room-play__side">
-        <p className="room-play__time" aria-live="off">
-          {question ? `${room.remaining}초` : ""}
-        </p>
-        {question && (
-          <p className="room-play__number">
-            {question.number} / {question.total}번째 카드
+        <section className="room-play__status">
+          <p className="room-play__time" aria-live="off">
+            {question ? `${room.remaining}초` : "준비 중"}
           </p>
-        )}
+          {question && (
+            <p className="room-play__number">
+              {question.number} / {question.total}번째 카드
+            </p>
+          )}
+        </section>
 
         <ol className="room-play__ranking" aria-label="현재 순위">
-          {ranked.map((p) => (
+          {ranked.map((p, index) => (
             <li
               key={p.user_id}
               className={p.user_id === myId ? "room-play__me" : undefined}
             >
+              <span className="room-play__rank">{index + 1}</span>
               <CharacterImage className="room-play__face" look={p.look} />
-              <span>{p.name}</span>
-              <span>{p.score}점</span>
+              <span className="room-play__name">{p.name}</span>
+              <span className="room-play__points">{p.score}점</span>
             </li>
           ))}
         </ol>
 
-        <p className="room-play__score">score {me?.score ?? 0}</p>
+        <p className="room-play__score">
+          내 점수 <strong>{me?.score ?? 0}점</strong>
+        </p>
         <DemoPanel
           videoUrl={question?.card.video_url ?? null}
           description={question?.card.description}
+          waiting={!showDemo}
         />
       </aside>
     </main>

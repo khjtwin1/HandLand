@@ -23,7 +23,7 @@ export default function RoomPage() {
     return (
       <main className="room-message">
         <p role="alert">방이 없어졌어요. 방장이 나갔을 수 있어요.</p>
-        <Link to="/game">게임 플레이로 돌아가기</Link>
+        <Link to="/game">게임하기로 돌아가기</Link>
       </main>
     );
   }
@@ -31,7 +31,7 @@ export default function RoomPage() {
     return (
       <main className="room-message">
         <p role={error ? "alert" : undefined}>{error || "불러오는 중..."}</p>
-        {error && <Link to="/game">게임 플레이로 돌아가기</Link>}
+        {error && <Link to="/game">게임하기로 돌아가기</Link>}
       </main>
     );
   }
