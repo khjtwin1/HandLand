@@ -1,3 +1,4 @@
+import coinIcon from "../assets/home/coin.svg";
 import { useEffect, useState } from "react";
 import { fetchMe, getToken } from "../api/auth";
 import { ApiError } from "../api/client";
@@ -112,7 +113,7 @@ export default function ClosetPage() {
       </p>
 
       <div className="closet__coins">
-        {/* TODO: 핸드코인 아이콘 이미지 */}
+        <img className="closet__coin-icon" src={coinIcon} alt="" />
         <span>보유 핸드코인</span>
         <strong>{shop.coins.toLocaleString()}</strong>
         {/* TODO: 획득 내역 화면 */}

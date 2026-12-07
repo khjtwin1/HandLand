@@ -40,6 +40,11 @@
   font-size: 14px;
 }
 
+.closet__coin-icon {
+  width: 32px;
+  height: 32px;
+}
+
 .closet__coins strong {
   font-size: 22px;
   color: var(--color-primary);

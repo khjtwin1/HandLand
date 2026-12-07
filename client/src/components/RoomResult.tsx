@@ -24,10 +24,12 @@ export default function RoomResult({ ranking, myId, onExit }: RoomResultProps) {
               key={p.user_id}
               className={p.user_id === myId ? "room-result__me" : undefined}
             >
-              <span>{p.rank}위</span>
+              <span className="room-result__rank" data-rank={p.rank}>
+                {p.rank}
+              </span>
               <CharacterImage className="room-result__face" look={p.look} />
-              <span>{p.name}</span>
-              <span>{p.score}점</span>
+              <span className="room-result__name">{p.name}</span>
+              <span className="room-result__points">{p.score}점</span>
             </li>
           ))}
         </ol>

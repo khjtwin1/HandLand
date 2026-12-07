@@ -14,7 +14,7 @@ const QUESTION_COUNTS = [5, 10, 15, 20] as const;
 const TIME_LIMITS = [10, 20, 30, 60] as const;
 const READY_KINDS: CardKind[] = ["letter"];
 
-// 게임 플레이
+// 게임하기
 export default function GamePage() {
   const navigate = useNavigate();
   const [themes, setThemes] = useState<ThemeSummary[]>([]);
@@ -80,7 +80,7 @@ export default function GamePage() {
 
   return (
     <main className="game-lobby">
-      <h1>게임 플레이</h1>
+      <h1>게임하기</h1>
       <p className="game-lobby__desc">
         친구들과 수어 카드를 가장 먼저 맞혀 보는 마법 대결이에요.
       </p>

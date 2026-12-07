@@ -36,30 +36,11 @@
   color: var(--color-primary);
 }
 
-/* 아직 없는 기능 */
-.header__link--disabled,
-.header__link--disabled:hover {
-  color: var(--color-text-muted);
-  cursor: not-allowed;
-}
-
 .header__actions {
   justify-self: end;
   display: flex;
   align-items: center;
   gap: 17px;
-}
-
-.header__icon-button {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 0;
-  border-radius: 24px;
-  background: var(--color-chip);
-  cursor: pointer;
 }
 
 .header__chip {
